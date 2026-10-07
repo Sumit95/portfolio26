@@ -50,9 +50,9 @@
 
   <div class="wrap">
     <div class="stage" aria-label="Three Dream Money screens">
-      <div class="phone crop"><div class="screen"><img src="assets/img/dm-gold-rush.jpg" alt="Gold Rush, the prize-linked savings game" width="560" height="1120"></div></div>
-      <div class="phone crop"><div class="screen"><img src="assets/img/dm-home.jpg" alt="Dream Money home screen after a first investment" width="560" height="1213"></div></div>
-      <div class="phone crop"><div class="screen"><img src="assets/img/dm-gold.jpg" alt="Gold screen with live rate, value and grams owned" width="560" height="1104"></div></div>
+      <div class="phone crop"><div class="screen"><img src="assets/img/dm-gold-rush.jpg" alt="Gold Rush, the prize-linked savings game" width="560" height="1213"></div></div>
+      <div class="phone crop"><div class="screen"><img src="assets/img/dm-home.jpg" alt="Dream Money home screen" width="560" height="1213"></div></div>
+      <div class="phone crop"><div class="screen"><img src="assets/img/dm-gold.jpg" alt="Gold screen with live rate, value and grams owned" width="560" height="1213"></div></div>
     </div>
 
     <section class="cs-numbers" aria-label="Outcome">
@@ -71,8 +71,8 @@
       <p class="kicker">The problem</p>
       <h2>They earned daily. Nobody helped them save daily.</h2>
       <div class="statement-cols">
-        <p>In 2022–23, Indian households' net financial savings fell to about 5% of GDP, the lowest in nearly five decades, as borrowing rose. Picture someone earning ₹1,000 to ₹2,000 a day. They want to save, but all they know is a savings account or a fixed deposit at the bank.</p>
-        <p>Three things held people like them back. We started with gold, the one thing everyone in India already trusts, and tackled each one.</p>
+        <p>In 2022–23, Indian households' net financial savings fell to a five-decade low. Picture someone earning ₹1,000 to ₹2,000 a day. They want to save, but all they know is a savings account or a bank FD.</p>
+        <p>Three things held them back. We started with gold, something India already trusts, and tackled each one.</p>
       </div>
       <ol class="barriers3" aria-label="Three barriers, and the move that answered each">
         <li><span>It's confusing</span><b>01 Make it feel real</b></li>
@@ -82,40 +82,44 @@
       <p class="source">Savings figure: RBI data, as reported by <a href="https://www.business-standard.com/amp/finance/news/household-savings-rate-plummeted-to-five-decade-low-in-2022-23-rbi-123100600852_1.html" target="_blank" rel="noopener">Business Standard</a>.</p>
     </section>
 
-    <!-- Move 1: words + the coin calculator -->
+    <!-- Move 1: words + the screen recording -->
     <section class="cs-sec split">
       <div class="split-text">
         <p class="step-label"><span>01</span>Make it feel real</p>
         <p class="barrier">Answers: it's confusing</p>
         <h2>Gold you can't hold is hard to trust</h2>
-        <p>Digital gold can't be seen or touched. And every saver asks the same thing: if I put in a little each day, how much gold will I have?</p>
-        <p>I proposed answering it visually. A gold coin that grows into a stack as you save, next to the live gold rate and the grams you own.</p>
-        <p class="try">Try it yourself.</p>
+        <p>Digital gold can't be seen or touched. So I proposed showing it.</p>
+        <p>Start with ₹10 a day, and see the gold you'd have in 1, 3 and 5 years. The point wasn't the number. It was the habit.</p>
       </div>
-      <div class="coins" id="coins" aria-label="Gold savings calculator">
-        <div class="coins-stage" aria-hidden="true"><div class="coins-pile"></div></div>
-        <div class="coins-out" aria-live="polite"><b class="coins-g">0.46 g</b><span class="coins-v">of gold, from ₹3,650 saved</span></div>
-        <div class="coins-ctl">
-          <p>Save every day</p>
-          <div class="chips" data-set="amt"><button type="button" data-v="10" aria-pressed="true">₹10</button><button type="button" data-v="30">₹30</button><button type="button" data-v="100">₹100</button><button type="button" data-v="500">₹500</button></div>
-          <p>For</p>
-          <div class="chips" data-set="yrs"><button type="button" data-v="1" aria-pressed="true">1 year</button><button type="button" data-v="3">3 years</button><button type="button" data-v="5">5 years</button><button type="button" data-v="10">10 years</button></div>
-        </div>
-        <p class="coins-note">An illustration at ₹8,000 per gram. Gold prices change.</p>
+      <div class="split-shot">
+        <!-- SWAP IN when the recording arrives:
+        <div class="viewer phone"><div class="clip"><video src="assets/img/dm-gold-growth.mp4" poster="assets/img/dm-gold-growth.jpg" autoplay muted loop playsinline width="560" height="1213" aria-label="..."></video></div></div>
+        -->
+        <div class="viewer phone"><div class="clip"><img src="assets/img/dm-monthly-sip.jpg" alt="Monthly SIP: the gold you would have in 1, 3 and 5 years" width="360" height="780" loading="lazy"></div></div>
       </div>
     </section>
 
     <!-- Move 2: full-width flow -->
     <section class="cs-sec wide">
-      <div class="wide-text">
+      <div class="ob-head">
+        <div class="ob-main">
         <p class="step-label"><span>02</span>Make starting one step</p>
         <p class="barrier">Answers: it's hard to start</p>
-        <h2>₹10 a day, right after sign-up</h2>
-        <p>Management wanted to offer gold straight after OTP, before people had even seen the app. I argued against it. I wanted people to look around first.</p>
-        <p>I was wrong. Starting straight away worked better: choose an amount, see your gold grow, and pay.</p>
+        <h2>₹10 a day, right after sign&#8209;up</h2>
+        <p class="beat">New users no longer landed on a home screen. Right after OTP, they started a gold SIP.</p>
+        <p class="beat beat-turn">To make that first commitment feel real, the screen showed what ₹10 a day grows into over the years.</p>
+        </div>
+        <div class="ob-side">
         <!-- CONFIRM with Nitish: the 5% to 12% came from the onboarding gold SIP work -->
-        <div class="mini-stats"><div><b>5% → 12%</b><span>investor conversion in the first 60 days, as we tested and refined onboarding</span></div></div>
+        <div class="ob-result beat beat-result">
+          <p class="ob-result-label">The result</p>
+          <p class="ob-result-num" aria-label="From 5% to 12%"><span class="from">5%</span><span class="arr" aria-hidden="true">→</span><span class="to">12%</span></p>
+          <p class="ob-result-cap">investor conversion in the first 60 days.</p>
+          <p class="ob-result-note">I'd argued against asking for money this early. I was wrong.</p>
+        </div>
+        </div>
       </div>
+      <div class="ob-scrolly">
       <div class="ob-flow" data-stepper>
         <ol class="steps ob-steps" aria-label="Onboarding with the gold SIP. Select a step to see its screen.">
           <li><button type="button" data-i="0" data-n="1"><b>Mobile</b><span class="t">Enter your number</span></button></li>
@@ -127,15 +131,15 @@
         <div class="st-shots">
           <!-- PLACEHOLDERS: send onboarding screens for steps 1 to 4 -->
           <div class="viewer phone"><div class="clip"><div class="track">
-            <div class="slide"><div class="ph ph-soft"><b>Screen to add</b><span>Step 1: entering a mobile number</span></div></div>
-            <div class="slide"><div class="ph ph-soft"><b>Screen to add</b><span>Step 2: OTP</span></div></div>
-            <div class="slide"><div class="ph ph-soft"><b>Screen to add</b><span>Step 3: the gold SIP screen, with the coins growing</span></div></div>
-            <div class="slide"><div class="ph ph-soft"><b>Screen to add</b><span>Step 4: payment</span></div></div>
-            <div class="slide"><img src="assets/img/dm-home.jpg" alt="Home screen with the first investment" width="560" height="1213" loading="lazy"></div>
+            <div class="slide"><img src="assets/img/dm-ob-1-mobile.jpg" alt="Entering a mobile number" width="360" height="780" loading="lazy"></div>
+            <div class="slide"><img src="assets/img/dm-ob-2-otp.jpg" alt="Verifying with a one-time password" width="360" height="780" loading="lazy"></div>
+            <div class="slide"><img src="assets/img/dm-ob-3-gold-sip.jpg" alt="Daily gold SIP: pick an amount and see the coins grow over 1, 3 and 5 years" width="360" height="780" loading="lazy"></div>
+            <div class="slide"><img src="assets/img/dm-ob-4-pay.jpg" alt="Payment: ₹10 every day, pay with a UPI app and start the SIP" width="360" height="780" loading="lazy"></div>
+            <div class="slide"><img src="assets/img/dm-home-invested.jpg" alt="Home screen with the first investment" width="560" height="1213" loading="lazy"></div>
           </div></div></div>
         </div>
       </div>
-    </div>
+      </div>
     </section>
   </div>
 
@@ -143,19 +147,28 @@
   <section class="cs-dark">
     <div class="wrap">
       <div class="dark-head">
-        <div>
+        <div class="dark-title">
           <p class="step-label"><span>03</span>Make it worth coming back</p>
           <p class="barrier">Answers: nothing rewards saving</p>
           <h2>Gold Rush: a reason to save again tomorrow</h2>
-          <p>Saving only sticks if people come back. So we introduced Gold Rush, a prize-linked savings game, and I led its design. Banks and governments have used prize-linked savings for decades to encourage saving: your savings stay yours, and saving earns you a chance to win.</p>
+        </div>
+        <div class="dark-body">
+          <p>Saving only sticks if people come back. So we introduced Gold Rush, and I led its design. It's prize-linked savings, an idea banks have used for decades: your savings stay yours, and saving earns a chance to win.</p>
+          <p>I made the case to leadership to launch before Diwali, the season when Indian families buy gold. Once approved, we had 14 days, from scratch. I planned the work, split it across the team and led the design decisions.</p>
         </div>
         <div class="dark-side">
-          <!-- CONFIRM: Gold Rush went live before Diwali -->
-          <p>Diwali was coming, the season when Indian families traditionally buy gold. I made the case to leadership that Gold Rush should be ready in time. Once it was approved, we had 14 days, starting from scratch. I planned the work, split it across the team, and led the design decisions.</p>
-        <div class="days" aria-label="Fourteen days: four for the concept, ten for design and handoff">
-            <div class="days-row"><span class="d c"></span><span class="d c"></span><span class="d c"></span><span class="d c"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d diwali"><svg class="diya" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="dg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".55" stop-color="#FFB547"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient><linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B14A"/><stop offset="1" stop-color="#B8520F"/></linearGradient></defs><circle class="diya-glow" cx="16" cy="14" r="13" fill="url(#dg)"/><path class="diya-flame" d="M16 4 C19 9 19.5 12 16 15 C12.5 12 13 9 16 4 Z" fill="#FFF3C4"/><path d="M5 18 C8 26 24 26 27 18 Z" fill="url(#db)"/><path d="M5 18 H27" stroke="#FFD27A" stroke-width="1.4" stroke-linecap="round"/></svg></span></div>
-            <div class="days-key"><span><i class="c"></i>Concept, 4 days</span><span><i></i>Design and handoff, 10 days</span><span><i class="k-diwali"></i>Diwali</span></div>
-          </div>
+          <figure class="gantt beat" aria-label="Gold Rush plan: concept 5 to 8 October 2025, design and handoff 9 to 18 October, live on 18 October, two days before Diwali on 20 October.">
+            <div class="g-top"><span class="g-month">October 2025</span><span class="g-sum">14 days, scratch to live</span></div>
+            <div class="g-grid">
+              <div class="g-row g-scale" aria-hidden="true"><span class="g-label"></span><div class="g-track g-days"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span></div></div>
+              <div class="g-row"><span class="g-label">Concept</span><div class="g-track"><button type="button" class="g-bar g-concept" style="--s:0;--e:4" data-info="Concept: 5 to 8 October, 4 days"><span class="sr-only">Concept, 5 to 8 October, 4 days</span></button></div></div>
+              <div class="g-row"><span class="g-label">Design and handoff</span><div class="g-track"><button type="button" class="g-bar g-design" style="--s:4;--e:14" data-info="Design and handoff: 9 to 18 October, 10 days"><span class="sr-only">Design and handoff, 9 to 18 October, 10 days</span></button></div></div>
+              <div class="g-row"><span class="g-label">Live</span><div class="g-track"><button type="button" class="g-mile g-live" style="--s:13" data-info="Live: 18 October, two days before Diwali"><span class="sr-only">Live on 18 October</span></button></div></div>
+              <div class="g-row"><span class="g-label">Diwali</span><div class="g-track"><button type="button" class="g-mile g-diwali" style="--s:15" data-info="Diwali: 20 October, the peak season for buying gold"><span class="sr-only">Diwali on 20 October</span></button></div></div>
+              <div class="g-lines" aria-hidden="true"><span class="g-label"></span><div class="g-track"><i class="g-line g-line-live" style="--s:13"></i><i class="g-line g-line-diwali" style="--s:15"></i></div></div>
+            </div>
+            <figcaption class="g-read" aria-live="polite" data-default="Hover or tap a bar for its dates.">Hover or tap a bar for its dates.</figcaption>
+          </figure>
         </div>
       </div>
       <div class="dark-flow" data-stepper data-confetti>
@@ -169,17 +182,17 @@
         <div class="dark-shots st-shots">
         <div class="viewer phone"><div class="clip"><div class="track">
           <!-- PLACEHOLDERS: send a screen for steps 1, 2 and 5 -->
-          <div class="slide on"><div class="ph ph-dark"><b>Screen to add</b><span>Step 1: the gold SIP payment</span></div></div>
-          <div class="slide"><div class="ph ph-dark"><b>Screen to add</b><span>Step 2: the ticket earned after paying</span></div></div>
-          <div class="slide"><img src="assets/img/dm-pick-numbers.jpg" alt="Picking six numbers for a ticket" width="560" height="1120" loading="lazy"></div>
-          <div class="slide"><img src="assets/img/dm-gold-rush.jpg" alt="The contest, with the prize and the countdown" width="560" height="1120" loading="lazy"></div>
-          <div class="slide"><div class="ph ph-dark"><b>Screen to add</b><span>Step 5: winners announced, gold credited</span></div></div>
+          <div class="slide on"><img src="assets/img/dm-gr-1-sip.jpg" alt="Daily SIP: every payment earns a Gold Rush ticket" width="360" height="780" loading="lazy"></div>
+          <div class="slide"><img src="assets/img/dm-gr-2-ticket.jpg" alt="Payment done: you have earned 1 ticket" width="560" height="1213" loading="lazy"></div>
+          <div class="slide"><img src="assets/img/dm-pick-numbers.jpg" alt="Picking six numbers for a ticket" width="560" height="1213" loading="lazy"></div>
+          <div class="slide"><img src="assets/img/dm-gold-rush.jpg" alt="The contest, with the prize and the countdown" width="560" height="1213" loading="lazy"></div>
+          <div class="slide"><img src="assets/img/dm-gr-5-winners.jpg" alt="Winning numbers announced, with the winning tickets and gold won" width="560" height="1213" loading="lazy"></div>
           </div></div>
         </div>
       </div>
       </div>
       <!-- ADD: % lift in registrations, daily users and gold investment -->
-      <p class="result">Registrations, daily users and gold investment all went up. Every day, 15K to 20K people used the app.</p>
+      <p class="result">Registrations, daily users and gold investment all went up.</p>
     </div>
   </section>
 
@@ -189,15 +202,10 @@
       <p class="kicker">Behind the screens</p>
       <h2>How we got there</h2>
       <p class="sec-lede">Sketches, explorations, and the system every screen was built from.</p>
-      <div class="board">
-        <!-- PLACEHOLDER: whiteboard sketch of the Gold Rush loop, labelled as redrawn -->
-        <figure class="tile t-tall"><div class="ph ph-fill"><b>Whiteboard sketch</b><span>The Gold Rush loop: SIP, ticket, numbers, winners. Label it "Redrawn for this case study".</span></div><figcaption>Working out the Gold Rush loop</figcaption></figure>
-        <!-- PLACEHOLDER: Figma explorations of the ticket design -->
-        <figure class="tile"><div class="ph ph-fill"><b>Ticket explorations</b><span>Early ticket designs from Figma, including ones you rejected.</span></div><figcaption>Ticket designs we tried</figcaption></figure>
-        <!-- PLACEHOLDER: coin visual sketches or explorations -->
-        <figure class="tile"><div class="ph ph-fill"><b>Coin visual explorations</b><span>Sketches or early versions of the growing coin stack.</span></div><figcaption>Finding a way to show grams</figcaption></figure>
-        <!-- PLACEHOLDER: design system components sheet -->
-        <figure class="tile t-wide"><div class="ph ph-fill"><b>Design system</b><span>A sheet of components, colours and states from the Dream Money design system.</span></div><figcaption>Every screen was built from one design system, carried over from DreamX and grown for investing.</figcaption></figure>
+      <div class="board board-real">
+        <figure class="tile t-tall"><img src="assets/img/dm-process-whiteboard.jpg" alt="Whiteboard sketches of payment and wallet states, and a rough screen layout" width="1000" height="1333" loading="lazy"><figcaption>Early sketches on the desk whiteboard</figcaption></figure>
+        <figure class="tile"><img src="assets/img/dm-process-ticket-refs.jpg" alt="Reference images of golden tickets and gold number chips" width="1400" height="788" loading="lazy"><figcaption>References we gathered for the ticket</figcaption></figure>
+        <figure class="tile"><img src="assets/img/dm-process-design-system.jpg" alt="Design system sheet: colour scales, button states and list components" width="1600" height="900" loading="lazy"><figcaption>The design system every screen was built from</figcaption></figure>
       </div>
     </section>
 
@@ -234,17 +242,17 @@
       <p class="kicker">What I learned</p>
       <h2>Three things I'll take into my next product</h2>
       <ul class="takeaways three">
-        <li><b>Users know their own path.</b> I wanted people to explore before investing. They wanted to start right away, and they were right.</li>
-        <li><b>Think about the whole product.</b> When my mentor left before launch, I had to stop thinking one screen at a time. Decisions got easier.</li>
-        <li><b>Hear users first-hand.</b> I got research updates from our research team, but never had time to join user interviews myself. That's the part I'd change.</li>
+        <li><b>Users know their own path</b> I wanted people to explore first. They wanted to start right away.</li>
+        <li><b>Think about the whole product</b> My mentor left before launch. Seeing the whole product, not one screen, made decisions easier.</li>
+        <li><b>Hear users first-hand</b> My research came second-hand. That's what I'd change.</li>
       </ul>
       <div class="also2">
         <p class="also-title">Also on this project</p>
         <ul>
-          <li><b>Design system</b>Helped build it, carried over from DreamX, our earlier UPI payments app.</li>
-          <li><b>Dream Money logo</b>Designed the brand mark for the app.</li>
-          <li><b>AI voice guide</b>Designed the component that explains mutual fund KYC screens in Hindi. Our data team built the voice.</li>
-          <li><b>A dashboard we dropped</b>Worked on an account aggregator dashboard, later dropped because users found it too complex.</li>
+          <li><b>Design system</b>Helped build it, carried over from DreamX, our UPI app.</li>
+          <li><b>Dream Money logo</b>Designed the brand mark.</li>
+          <li><b>AI voice guide</b>Designed the component that explains KYC screens in Hindi. Our data team built the voice.</li>
+          <li><b>A dashboard we dropped</b>An account aggregator view. Users found it too complex.</li>
         </ul>
       </div>
     </section>

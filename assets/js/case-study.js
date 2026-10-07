@@ -191,6 +191,7 @@
         if (k === cur) li.classList.add('on'); else li.classList.remove('on');
       });
       track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      list.style.setProperty('--fill', n > 1 ? (cur / (n - 1)).toFixed(3) : '0');
       if (auto) { void items[cur].offsetWidth; items[cur].classList.add('run'); }
       keepInView(items[cur]);
       if (cur === n - 1 && hasConf) burst();
@@ -218,10 +219,93 @@
     }
     list.addEventListener('touchstart', function () { if (auto) manual(); }, { passive: true });
 
+    /* Scroll-driven mode (section 02, desktop): the panel sticks and the steps follow the reader's scroll */
+    var sy = root.parentNode && root.parentNode.classList && root.parentNode.classList.contains('ob-scrolly') ? root.parentNode : null;
+    var syOn = false, syTop = 0, syTicking = false, wide = mq('(min-width: 901px)');
+    var PER = 0.55, HOLD = 0.8;   /* scroll per step (share of the screen height), and extra hold on the last step */
+    function header() { var h = doc.querySelector('.site-header, header'); return h ? h.getBoundingClientRect().height : 64; }
+    function syMeasure() {
+      var ph = root.offsetHeight, vh = win.innerHeight, hh = header();
+      var fits = ph + hh + 32 <= vh;
+      var want = !!sy && wide.matches && !reduce.matches && fits;
+      if (want !== syOn) {
+        syOn = want;
+        sy.classList.toggle('scrolly-on', syOn);
+        if (syOn) { manual(); root.classList.add('is-scrolly'); } else { root.classList.remove('is-scrolly'); }
+      }
+      if (syOn) {
+        syTop = Math.max(hh + 16, Math.round(hh / 2 + (vh - ph) / 2));
+        sy.style.setProperty('--sy-top', syTop + 'px');
+        sy.style.setProperty('--sy-h', (ph + Math.round((n + HOLD) * vh * PER)) + 'px');
+        syUpdate();
+      } else if (sy) { sy.style.removeProperty('--sy-h'); }
+    }
+    function syProgress() {
+      var r = sy.getBoundingClientRect(), travel = r.height - root.offsetHeight;
+      return travel > 0 ? Math.min(1, Math.max(0, (syTop - r.top) / travel)) : 0;
+    }
+    function syUpdate() {
+      syTicking = false;
+      if (!syOn) return;
+      var i = Math.min(n - 1, Math.floor(syProgress() * (n + HOLD)));
+      if (i !== cur) go(i);
+    }
+    if (sy) {
+      win.addEventListener('scroll', function () { if (syOn && !syTicking) { syTicking = true; raf(syUpdate); } }, { passive: true });
+      win.addEventListener('resize', syMeasure);
+      onChange(wide, syMeasure); onChange(reduce, syMeasure);
+      if (win.addEventListener) win.addEventListener('load', syMeasure);
+      /* clicking a step scrolls to it, so the page and the steps never disagree */
+      each(items, function (li, k) {
+        li.querySelector('button').addEventListener('click', function () {
+          if (!syOn) return;
+          var r = sy.getBoundingClientRect(), travel = r.height - root.offsetHeight;
+          var y = win.pageYOffset + r.top - syTop + ((k + 0.5) / (n + HOLD)) * travel;
+          try { win.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { win.scrollTo(0, y); }
+        });
+      });
+    }
+
     go(0);
     root.classList.add('is-paused');
+    syMeasure();
     if (win.IntersectionObserver) new IntersectionObserver(function (en) { off = !en[0].isIntersecting; update(); }, { threshold: 0.3 }).observe(root);
     else { off = false; update(); }
+  });
+
+  /* ---------- Story beats: section 02 unfolds as it is read. Content is never hidden without JS or with reduced motion. ---------- */
+  (function () {
+    var beats = doc.querySelectorAll('.beat');
+    if (!beats.length || !win.IntersectionObserver || reduce.matches) return;
+    root.classList.add('story-on');
+    function countUp(el) {
+      var to = el.querySelector('.to'); if (!to) return;
+      var end = parseFloat(to.textContent), start = 5, t0 = 0, dur = 900;
+      if (isNaN(end)) return;
+      function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        to.textContent = Math.round(start + (end - start) * e) + '%'; if (k < 1) raf(step); }
+      to.textContent = start + '%'; setTimeout(function () { raf(step); }, 350);
+    }
+    var io = new IntersectionObserver(function (en) {
+      each(en, function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        if (e.target.classList.contains('beat-result')) countUp(e.target);
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    each(beats, function (b) { io.observe(b); });
+  })();
+
+  /* ---------- Gold Rush Gantt: show dates for the bar being hovered, focused or tapped ---------- */
+  each(doc.querySelectorAll('.gantt'), function (g) {
+    var out = g.querySelector('.g-read'); if (!out) return;
+    var def = out.getAttribute('data-default') || '';
+    each(g.querySelectorAll('[data-info]'), function (el) {
+      function show() { out.textContent = el.getAttribute('data-info'); }
+      function hide() { out.textContent = def; }
+      el.addEventListener('mouseenter', show); el.addEventListener('focus', show); el.addEventListener('click', show);
+      el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
+    });
   });
 
   /* ---------- Copy email buttons ---------- */
