@@ -1,0 +1,3 @@
+# Netlify: send old .html addresses to the clean ones (clean ones are served from the .html files automatically)
+/index.html        /              301!
+/dream-money.html  /dream-money   301!
