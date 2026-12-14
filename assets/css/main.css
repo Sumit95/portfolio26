@@ -349,3 +349,13 @@
   .hero + .section { padding-top: clamp(2rem, 5vw, 4rem); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background: linear-gradient(180deg, rgba(124,152,255,.14) 0%, rgba(124,152,255,.05) 55%, rgba(124,152,255,0) 100%); } }
   :root[data-theme="dark"] .hero { background: linear-gradient(180deg, rgba(124,152,255,.14) 0%, rgba(124,152,255,.05) 55%, rgba(124,152,255,0) 100%); }
+
+/* Portfolio refinements */
+.hero-actions { grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.hero-actions a { display:inline-flex; align-items:center; gap:.65rem; padding:.75rem 1.1rem; border:1px solid var(--rule); border-radius:8px; font-weight:600; text-decoration:none; }
+.hero-actions .hero-primary { background:#2F5BFF; color:white; border-color:#2F5BFF; }
+.hero-actions .hero-secondary { color:var(--ink); }
+.hero-actions a:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset:4px; }
+.case.lead .cover-figure { font-size:clamp(1.65rem,4.1vw,3.65rem); white-space:nowrap; }
+@media(min-width:901px){ .habits { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:680px){ .case.lead .cover-figure {font-size:clamp(1.4rem,5vw,2.2rem);} .habits {display:grid; grid-template-columns:1fr; overflow:visible; gap:1rem; margin:0; padding:0;} .habit {margin:0;} .habit-dots {display:none;} }

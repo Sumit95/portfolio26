@@ -177,27 +177,9 @@
   }
   .cs-role { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid #D9DDE5; border-top: 1px solid var(--rule); color: #535D72; color: var(--muted); font-size: 0.9375rem; max-width: 60ch; }
 
-  /* Locked numbers: blurred stand-ins until unlocked with the password */
   .kicker { margin: 0 0 0.75rem; color: #2F5BFF; color: var(--blue); font-size: 0.9375rem; font-weight: 600; }
-  .lk { -webkit-appearance: none; appearance: none; }
-  .lk, .locked { display: inline-flex; align-items: center; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; position: relative; text-align: left; }
-  .locked .mask { filter: blur(9px); -webkit-filter: blur(9px); user-select: none; opacity: .75; }
-  .locked.inline .mask { filter: blur(5px); -webkit-filter: blur(5px); }
-  .locked::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #0E1A33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 11px no-repeat; }
-  .locked.inline::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background-size: 9px; }
-  .locked:hover .mask { opacity: .55; }
-  .stat .lk { display: flex; }
-  .stat .lk .mask { display: block; }
-  .is-open { cursor: default; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; }
-  .is-open .mask { filter: none; -webkit-filter: none; opacity: 1; user-select: auto; }
-  .is-open::after { display: none; }
-  .lock-note { display: flex; align-items: center; flex-wrap: wrap; margin: 1.5rem 0 0; color: #535D72; color: var(--muted); font-size: 0.9375rem; }
-  .lock-note svg { width: 15px; height: 15px; margin-right: 0.5rem; flex: none; }
-  .lock-link { margin: 0 0.3rem; padding: 0; border: 0; background: none; font: inherit; color: #2F5BFF; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
-  .lock-note a { margin-left: 0.3rem; color: #2F5BFF; color: var(--blue); }
-  .lock-note.done { color: #1E8E5A; }
   .big-lock { margin-top: 1.5rem; max-width: 52ch; }
-  .big-lock > .share, .big-lock > .locked b, .big-lock > .is-open b { display: block; font-weight: 500; font-size: 64px; font-size: clamp(3rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.04em; color: #2F5BFF; color: var(--blue); }
+  .big-lock > .share { display: block; font-weight: 500; font-size: 64px; font-size: clamp(3rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.04em; color: #2F5BFF; color: var(--blue); }
   .big-lock > span { display: block; margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.55; color: #3E4860; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .big-lock > span { color: #C2C9D8; } }
 
@@ -211,22 +193,6 @@
   .also li { margin-top: 0.45rem; color: #535D72; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .takeaways li { color: #C2C9D8; } }
 
-  /* Unlock dialog */
-  .unlock { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: rgba(14, 26, 51, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .unlock[hidden] { display: none; }
-  .unlock-card { position: relative; width: 100%; max-width: 400px; padding: 1.75rem; border-radius: 18px; background: #fff; color: #0E1A33; box-shadow: 0 30px 70px -20px rgba(7, 18, 56, .45); }
-  .unlock-close { position: absolute; top: 0.6rem; right: 0.7rem; width: 36px; height: 36px; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: #687186; cursor: pointer; border-radius: 50%; }
-  .unlock-close:hover { background: #ECEFF4; }
-  .unlock-title { margin: 0; font-weight: 600; font-size: 1.25rem; }
-  .unlock-text { margin: 0.6rem 0 0; color: #535D72; font-size: 0.9375rem; line-height: 1.55; }
-  .unlock-form { display: flex; margin: 1.25rem 0 0; }
-  .unlock-form input { flex: 1; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid #C9D0DC; border-radius: 10px; font: inherit; color: #0E1A33; }
-  .unlock-form input:focus { outline: 2px solid #2F5BFF; outline-offset: 1px; border-color: #2F5BFF; }
-  .unlock-form button { margin-left: 0.5rem; padding: 0 1.1rem; border: 0; border-radius: 10px; background: #2F5BFF; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-  .unlock-msg { min-height: 1.3em; margin: 0.6rem 0 0; color: #C2410C; font-size: 0.875rem; }
-  .unlock-ask { margin: 0.2rem 0 0; color: #687186; font-size: 0.875rem; }
-  .unlock-ask a { color: #2F5BFF; }
-  @media (prefers-reduced-motion: no-preference) { .unlock-card { animation: pop-in .25s var(--ease) both; } @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } } }
   /* ===== v5 layout: varied rhythm, no pinned screens ===== */
   .cs-sec { padding-top: 112px; padding-top: clamp(5rem, 11vw, 8.5rem); }
   .cs-sec h2, .cs-dark h2, .cs-end h2 { margin: 0; font-weight: 500; font-size: 34px; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -0.028em; max-width: 22ch; }
